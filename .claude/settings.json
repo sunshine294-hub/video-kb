@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/require-citations.py\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-demo.py\"" }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "mcp__video-kb__search_videos",
+      "mcp__video-kb__show_source",
+      "mcp__video-kb__list_videos"
+    ],
+    "deny": [
+      "Bash(aws s3 rm:*)",
+      "Bash(aws s3 rb:*)",
+      "Bash(aws s3api delete-object:*)",
+      "Bash(aws s3api delete-objects:*)",
+      "Bash(aws s3api delete-bucket:*)",
+      "Bash(aws s3vectors delete-index:*)",
+      "Bash(aws s3vectors delete-vectors:*)",
+      "Bash(aws s3vectors delete-vector-bucket:*)",
+      "Bash(aws bedrock-agent delete-knowledge-base:*)",
+      "Bash(aws bedrock-agent delete-data-source:*)"
+    ]
+  }
+}
