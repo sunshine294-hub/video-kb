@@ -1,0 +1,13 @@
+# 자막 원본·창 파일은 영상 제작자의 저작물이라 올리지 않는다
+data/
+videos.json
+notes/
+# 실행 중 생기는 파일
+.claude/state/
+.claude/hook.log
+.claude/settings.local.json
+# 설정값(KB ID, 버킷 이름)
+.env
+__pycache__/
+.venv/
+*.pem
