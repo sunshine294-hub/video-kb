@@ -10,7 +10,7 @@ Mode: Builder
 
 | 항목 | 결정 |
 |---|---|
-| 발표 | **없음.** 결과물 제출만 한다. 녹화본·슬라이드·발표 구성은 만들지 않는다. Hook 차단은 테스트와 README 스크린샷으로 증빙한다. |
+| 증빙 | Hook 차단은 테스트와 README 스크린샷으로 증빙한다. |
 | 제출물 | 공개 GitHub 저장소 `sunshine294-hub/video-kb` + README(구조도, 설치·사용법, eval 수치, Hook 차단·인용 스크린샷, Day3~8 기술이 쓰인 곳). KB ID·버킷 이름 등은 `.env`(커밋 제외)로 빼고 `.env.example`만 커밋한다. |
 | 마감·시간 | 마감 2026-12-13. 오늘 23시 종료. **18시에 컷 판단**(Step 5를 시작 못 했으면 컷 라인 적용). |
 | 컬렉션 | ai·study·econ 셋 다 유지, 컬렉션당 3개(총 9개). |
@@ -44,7 +44,7 @@ Mode: Builder
 - **요약 노트·복습 퀴즈**: 영상 하나를 한국어 요약과 퀴즈 5문항으로 만든다. 항목마다 인용이 붙는다.
 - **교차검증**: 같은 컬렉션(주제 묶음)의 영상들에서 한 질문을 영상별로 검색해 "누가 무엇을 말했고 어디서 갈리는지"를 표로 만든다.
 
-도구는 주제를 가리지 않는 범용이다. 영상은 **컬렉션** 단위로 묶는다. 데모용 컬렉션은 세 개다.
+도구는 주제를 가리지 않는 범용이다. 영상은 **컬렉션** 단위로 묶는다. 컬렉션은 세 개다.
 
 | 컬렉션 | 별칭 접두어 | 예시 교차검증 질문 |
 |---|---|---|
@@ -52,17 +52,17 @@ Mode: Builder
 | 공부·생산성 | `study` | "몰아서 공부 vs 나눠서 공부, 뭐가 낫다고 하나?" |
 | 경제·투자 일반 | `econ` | "내년 금리 전망이 영상마다 어떻게 다른가?" |
 
-생성형 AI 심화 수업(Day3~8)의 최종 프로젝트이고, 2026-12-13에 발표 데모를 한다.
+생성형 AI 심화 수업(Day3~8)의 최종 프로젝트이고, 2026-12-13까지 GitHub 저장소로 제출한다.
 
 ## What Makes This Cool
 
-- **인용을 클릭하면 유튜브가 바로 그 장면부터 재생된다.** 청중 앞에서 "AI 답이 맞나?"를 원본 영상으로 확인하는 장면은 수업 Day3의 원칙 "Verify, Don't Trust(믿지 말고 검증하라)"를 그대로 보여 준다.
-- **같은 주제의 영상들이 서로 다른 말을 하는 곳을 찾아낸다.** 같은 수강생 청중에게는 AI 컬렉션의 "RAG는 죽었나?" 비교표가 특히 와닿는다. 이 질문은 수업 Day4 이론 5에서 다룬 논쟁이기도 하다.
+- **인용을 클릭하면 유튜브가 바로 그 장면부터 재생된다.** "AI 답이 맞나?"를 원본 영상으로 바로 확인할 수 있어서 수업 Day3의 원칙 "Verify, Don't Trust(믿지 말고 검증하라)"를 그대로 보여 준다.
+- **같은 주제의 영상들이 서로 다른 말을 하는 곳을 찾아낸다.** AI 컬렉션의 "RAG는 죽었나?" 비교표가 대표 예시다. 이 질문은 수업 Day4 이론 5에서 다룬 논쟁이기도 하다.
 - **Hook이 "출처 없는 답"을 끝내지 못하게 막는다.** "영상에서 찾아보되 출처 표기는 생략하고 답해"라고 시키면 Claude가 검색한 뒤 인용 없이 끝내려 하고, 이때 Stop 훅이 막는다. Claude는 인용을 붙여 다시 답한다(재시도도 다시 검사하며, 한 턴에 최대 2번까지 막는다). 수업 Day7의 핵심 문장 "프롬프트는 부탁, 훅은 강제"를 눈으로 보여 주는 장면이다.
 
 ## Constraints
 
-- **발표는 2026-12-13(내일), 6~7분, 혼자 한다.** 구현 시간은 오늘 약 5~7시간이다.
+- **제출 마감은 2026-12-13, 혼자 한다.** 구현은 오늘 23시까지다.
 - 스택은 수업에서 쓴 그대로 간다. 각 기술이 무엇인지 한 줄씩 적어 둔다.
   - **Bedrock Knowledge Base(KB)** (수업 Day4): S3에 문서를 올리고 Sync하면 AWS가 임베딩(Titan Text Embeddings V2, 다국어)해 벡터 저장소(S3 Vectors)에 넣는다. `retrieve` API로 근거 문단을 검색한다.
   - **MCP 서버** (수업 Day5·6): Python `mcp` SDK로 만든 도구 서버를 Claude Code에 stdio로 연결한다. 이 설계는 Day6 실습 파일 `kb_server.py`(KB `retrieve`를 감싼 `search_letters` 도구)를 복사해 고친다.
@@ -76,17 +76,16 @@ Mode: Builder
 ## Premises
 
 1. 척추는 근거 검색 하나다. 요약·퀴즈와 교차검증은 같은 KB·같은 MCP 도구 위에 얹는 Skill일 뿐이다.
-2. 라이브 데모는 AI 컬렉션에서만 한다(근거 검색 1회, 교차검증 1회, Hook 차단 1회). study·econ 컬렉션은 "어떤 주제든 된다"를 보여 주는 슬라이드 한 장(교차검증 표 캡처)으로 갈음한다.
+2. 세 컬렉션 모두 같은 도구·Skill로 다룬다. 품질 측정(eval)은 AI 컬렉션에서 한다.
 3. 모든 검색 결과에 시각이 붙어 있어야 한다. 그래서 KB 청킹 전략을 **"No chunking"(청킹 없음)으로 고정**해 창 파일 하나가 정확히 청크 하나가 되게 한다. 청크 본문 첫 줄에는 시각 헤더를 넣는다. 헤더가 없는 청크가 오면 S3 URI 파일명에서 시각을 복원한다.
 4. 한국어 질문으로 영어 자막을 검색했을 때의 품질은 검증되지 않았다. 그래서 `list_videos`가 영상별 언어를 알려 주고, 도구 설명에 "query는 대상 영상의 자막 언어로 쓴다. 언어가 섞인 컬렉션이면 한국어와 영어로 한 번씩 검색한다"를 적는다.
 5. 도구는 근거만 돌려주고 답은 호스트 모델(Claude Code)이 쓴다. 수업 Day5의 결론("도구가 또 모델을 부르면 비용·지연이 두 배가 되고 근거 통제권을 잃는다")에 따라 `retrieve`를 쓰고 `retrieve_and_generate`는 쓰지 않는다.
-6. 내일 AWS 장애에 대비해 데모 녹화본을 오늘 밤에 확보한다. Hook 차단 장면은 Hook을 만든 직후에 먼저 녹화한다.
 
 ## Approaches Considered
 
 - **(A) 로컬 grep/BM25 검색**: AWS 없이 가장 빠르다. 수업의 Bedrock KB를 쓰지 않아서 기각했다.
 - **(B) 수업 스택 그대로 — 채택**: KB + MCP + Skills + Hooks.
-- **(C) A로 먼저 만들고 KB로 교체**: 데모 안정성은 가장 높다. 사용자가 처음부터 B로 가기로 해서 기각했다. 대신 녹화본과 컷 라인을 보험으로 둔다.
+- **(C) A로 먼저 만들고 KB로 교체**: 안정성은 가장 높다. 사용자가 처음부터 B로 가기로 해서 기각했다. 대신 컷 라인을 보험으로 둔다.
 
 ## Recommended Approach: (B) 수업 스택 그대로
 
@@ -123,15 +122,15 @@ Claude Code ◀──MCP(stdio)── video_server.py (서버 이름 video-kb)
 | 구성 | 파일 | 결정과 이유 |
 |---|---|---|
 | 수집 | `fetch_subs.py` (노트북의 `<노트북 작업 폴더>`) | **yt-dlp를 두 번 부른다.** 1차 `yt-dlp --skip-download --write-info-json <URL>`로 메타데이터만 받는다(`--dump-json`은 `--simulate`를 함께 켜서 자막 파일이 써지지 않으므로 쓰지 않는다). **원어(lang) 결정 규칙**: info.json의 `language`를 쓰고, 없으면 `automatic_captions` 키 중 `-orig`로 끝나는 트랙의 언어를, 그것도 없으면 수동 `subtitles`의 첫 언어를 쓴다. 셋 다 없으면 등록하지 않고 "lang을 videos.json에 직접 적으라"고 경고한다. 2차 `yt-dlp --skip-download --sub-format vtt --sub-langs <원어 트랙> (--write-subs 또는 --write-auto-subs)`로 **원어 자막 하나만** 받는다. 수동 자막이 있으면 그것을, 없으면 원어 자동 자막을 받는다. 자동 번역 트랙(원어가 아닌 언어의 자동 자막)은 받지 않는다. **노트북의 `videos.json`이 원본(single source of truth)**이고, 수집할 때마다 `data/raw/`와 함께 EC2로 `scp`해 덮어쓴다. EC2에서는 `videos.json`을 고치지 않는다. 스크립트는 EC2 저장소의 것을 노트북 폴더로 복사해 쓴다. 별칭을 발급해 `videos.json`에 추가한다. 이미 있는 유튜브 ID는 건너뛴다. 자막이 없는 영상은 경고만 내고 등록하지 않는다. |
-| 전처리 | `prep.py` (EC2) | VTT 큐를 **60초 창**으로 묶어 `data/windows/<별칭>_<시작초>.txt`로 쓴다. 영상 9개 × 평균 20분이면 약 180개다. 첫 줄은 청크 헤더이고, 그 아래는 **정리된 큐 한 줄마다 `[시각] 텍스트`** 형식으로 쓴다. 시각은 창 안의 상대 시각이 아니라 **영상 전체 기준 절대 시각**이고 `fmt_ts`로 쓴다(1시간 미만 `m:ss`, 1시간 이상 `h:mm:ss`)(큐 시각을 보존해 `show_source`가 쓸 수 있게 한다. 시각 표기는 짧아서 임베딩에 큰 영향이 없다). 정리 규칙: 롤링 중복은 앞 큐와 겹치는 접두 부분을 잘라 낸다. `<c>` 같은 VTT 태그와 `[음악]`·`[Music]` 같은 표기, 빈 큐는 버린다. 각 창 옆에 `<파일>.txt.metadata.json`(`{"metadataAttributes": {"video": "ai-01", "collection": "ai", "start_sec": 754, "end_sec": 814}}`)을 쓴다. **창 경계(60초, 0초 기준)는 데모까지 고정한다.** 규칙을 바꿔야 하면 옛 창 파일이 S3에 남아 중복 청크가 되므로 새 S3 접두어(`windows-v2/`)와 새 데이터 소스로 올린다. |
+| 전처리 | `prep.py` (EC2) | VTT 큐를 **60초 창**으로 묶어 `data/windows/<별칭>_<시작초>.txt`로 쓴다. 영상 9개 × 평균 20분이면 약 180개다. 첫 줄은 청크 헤더이고, 그 아래는 **정리된 큐 한 줄마다 `[시각] 텍스트`** 형식으로 쓴다. 시각은 창 안의 상대 시각이 아니라 **영상 전체 기준 절대 시각**이고 `fmt_ts`로 쓴다(1시간 미만 `m:ss`, 1시간 이상 `h:mm:ss`)(큐 시각을 보존해 `show_source`가 쓸 수 있게 한다. 시각 표기는 짧아서 임베딩에 큰 영향이 없다). 정리 규칙: 롤링 중복은 앞 큐와 겹치는 접두 부분을 잘라 낸다. `<c>` 같은 VTT 태그와 `[음악]`·`[Music]` 같은 표기, 빈 큐는 버린다. 각 창 옆에 `<파일>.txt.metadata.json`(`{"metadataAttributes": {"video": "ai-01", "collection": "ai", "start_sec": 754, "end_sec": 814}}`)을 쓴다. **창 경계(60초, 0초 기준)는 고정한다.** 규칙을 바꿔야 하면 옛 창 파일이 S3에 남아 중복 청크가 되므로 새 S3 접두어(`windows-v2/`)와 새 데이터 소스로 올린다. |
 | KB | AWS 콘솔 | 수업 Day4 절차(S3 버킷 → KB 생성 → 데이터 소스 Sync → 콘솔 Test)를 따른다. Titan Text Embeddings V2, S3 Vectors, **청킹은 "No chunking"**. 청킹 전략은 데이터 소스를 만든 뒤에는 바꿀 수 없다. 콘솔 메뉴 이름은 바뀔 수 있으므로 기능으로 찾는다. **데이터 소스 설정에 "청킹 전략(Chunking strategy)" 선택지가 보이는 생성 경로**를 고르고, 벡터 저장소는 S3 Vectors로 한다. 수업 Day4의 Managed KB 경로에서 이 선택지가 보이지 않으면, 임베딩 모델·벡터 저장소·청킹을 각각 고르는 유형(수업 Day4 이론 4의 Self-managed KB)으로 만든다. |
-| MCP 서버 | `video_server.py`, `.mcp.json`의 서버 이름 `video-kb` | 출발점은 수업 EC2의 `~/mcp-lab/kb_server.py`(Day6)다. 파일이 없으면 FastMCP로 처음부터 쓴다(도구 3개라 30분 안팎). 도구 이름은 Claude Code 안에서 `mcp__video-kb__search_videos`처럼 보인다. **`search_videos(query: str, top_k: int = 5, video: str \| None = None, collection: str \| None = None) -> SearchResult`**: **결과 형식은 `SearchResult = {filter_mode: "metadata" \| "postfilter", passages: list[Passage]}` 하나로 고정한다.** Passage는 `video, start, end, start_sec, end_sec, url, title, text, score`이고 `url`에는 `?t=start_sec`가 붙는다. `start`·`end`는 `HEADER_RE`로 파싱한다. 헤더가 없으면 S3 URI 파일명 `<별칭>_<시작초>.txt`에서 `video`와 `start_sec`를 복원하고, `end_sec`는 결과 메타데이터의 `end_sec`, 그것도 없으면 `start_sec + 60`으로 채운다. `top_k`는 1~10만 허용하고 범위 밖이면 ToolError를 낸다. ClientError는 한 줄 오류 문장으로 바꾼다(계정 ID나 스택 트레이스를 노출하지 않는다). **필터 경로는 환경변수 `VIDEO_FILTER_MODE`로 고른다.** `metadata`(기본값)는 retrieve 요청에 `filter: {equals: {key: "video" 또는 "collection", value}}`를 넣는다. `postfilter`는 `numberOfResults=100`(API 최대치)으로 받아 거른 뒤 최대 `top_k`개를 돌려주고, `SearchResult.filter_mode`가 `postfilter`가 된다. **`show_source(video: str, start: str) -> {video, start_sec, end_sec, cues: [{t, text}]}`**: 발표 중 "진짜 그렇게 말했나?"를 보여 줄 때 쓴다. EC2 로컬의 `data/windows/`에서 요청 시각이 든 창 파일의 큐 줄을 `parse_ts`로 읽는다. ±10초가 60초 창 경계를 넘으면 이웃 창 파일도 함께 읽는다. 영상 길이 안의 시각인데 ±10초 안에 큐가 없으면 ToolError("이 시각 근처에 자막이 없습니다")를 낸다. `start`는 `parse_ts`로 초로 바꾸고, **그 시각 ±10초 안의 큐를 최대 3개만** 돌려준다(저작물이라 짧은 인용만). 결과의 `start_sec`·`end_sec`는 **돌려준 큐들이 덮는 구간**(첫 큐 시각 ~ 마지막 큐 시각 + 10초)이다. 모르는 별칭, 시각 형식 오류, 영상 길이 밖의 시각이면 ToolError를 낸다. **`list_videos(collection: str \| None = None)`**: 별칭·제목·채널·길이·언어·URL을 돌려준다. 도구 설명에는 "근거 문단만 돌려준다. 답은 직접 쓰고, search_videos가 돌려준 문단의 start로 url 링크와 함께 인용하라"를 적는다. |
+| MCP 서버 | `video_server.py`, `.mcp.json`의 서버 이름 `video-kb` | 출발점은 수업 EC2의 `~/mcp-lab/kb_server.py`(Day6)다. 파일이 없으면 FastMCP로 처음부터 쓴다(도구 3개라 30분 안팎). 도구 이름은 Claude Code 안에서 `mcp__video-kb__search_videos`처럼 보인다. **`search_videos(query: str, top_k: int = 5, video: str \| None = None, collection: str \| None = None) -> SearchResult`**: **결과 형식은 `SearchResult = {filter_mode: "metadata" \| "postfilter", passages: list[Passage]}` 하나로 고정한다.** Passage는 `video, start, end, start_sec, end_sec, url, title, text, score`이고 `url`에는 `?t=start_sec`가 붙는다. `start`·`end`는 `HEADER_RE`로 파싱한다. 헤더가 없으면 S3 URI 파일명 `<별칭>_<시작초>.txt`에서 `video`와 `start_sec`를 복원하고, `end_sec`는 결과 메타데이터의 `end_sec`, 그것도 없으면 `start_sec + 60`으로 채운다. `top_k`는 1~10만 허용하고 범위 밖이면 ToolError를 낸다. ClientError는 한 줄 오류 문장으로 바꾼다(계정 ID나 스택 트레이스를 노출하지 않는다). **필터 경로는 환경변수 `VIDEO_FILTER_MODE`로 고른다.** `metadata`(기본값)는 retrieve 요청에 `filter: {equals: {key: "video" 또는 "collection", value}}`를 넣는다. `postfilter`는 `numberOfResults=100`(API 최대치)으로 받아 거른 뒤 최대 `top_k`개를 돌려주고, `SearchResult.filter_mode`가 `postfilter`가 된다. **`show_source(video: str, start: str) -> {video, start_sec, end_sec, cues: [{t, text}]}`**: "진짜 그렇게 말했나?"를 원문으로 확인할 때 쓴다. EC2 로컬의 `data/windows/`에서 요청 시각이 든 창 파일의 큐 줄을 `parse_ts`로 읽는다. ±10초가 60초 창 경계를 넘으면 이웃 창 파일도 함께 읽는다. 영상 길이 안의 시각인데 ±10초 안에 큐가 없으면 ToolError("이 시각 근처에 자막이 없습니다")를 낸다. `start`는 `parse_ts`로 초로 바꾸고, **그 시각 ±10초 안의 큐를 최대 3개만** 돌려준다(저작물이라 짧은 인용만). 결과의 `start_sec`·`end_sec`는 **돌려준 큐들이 덮는 구간**(첫 큐 시각 ~ 마지막 큐 시각 + 10초)이다. 모르는 별칭, 시각 형식 오류, 영상 길이 밖의 시각이면 ToolError를 낸다. **`list_videos(collection: str \| None = None)`**: 별칭·제목·채널·길이·언어·URL을 돌려준다. 도구 설명에는 "근거 문단만 돌려준다. 답은 직접 쓰고, search_videos가 돌려준 문단의 start로 url 링크와 함께 인용하라"를 적는다. |
 | Skill | `/ingest-videos` (EC2) | `prep.py` → `aws s3 sync data/windows s3://<버킷>/`(`--delete` 없이) → `aws bedrock-agent start-ingestion-job` → 작업 상태가 COMPLETE가 될 때까지 확인한다. 부작용이 있으므로 `disable-model-invocation: true`로 둔다. 수집(`fetch_subs.py`)은 노트북에서 따로 돌린다. |
 | Skill | `/video-notes <별칭>` | 영상 길이를 5구간으로 나눠 구간마다 `search_videos(video=별칭)`를 부르고, 한국어 요약(항목마다 인용)과 퀴즈 5문항(정답과 근거 인용)을 만들어 `notes/<별칭>.md`에 저장한다. **마지막 채팅 출력에는 요약 3줄을 인용과 함께 다시 보여 준다**(Stop 훅을 통과하려면 인용이 있어야 하므로 "저장했습니다"만으로 끝내지 않는다). |
 | Skill | `/compare-videos <컬렉션> <질문>` | `list_videos(collection)`로 영상 목록을 얻는다. 영상마다 `search_videos(video=별칭)`를 부르고 `영상 \| 주장(한국어 1~2문장 요약) \| 인용 \| 일치/상충` 표를 만든다. **"주장" 칸은 원문을 옮기지 않고 한국어로 짧게 바꿔 쓴다.** 근거가 없으면 "언급 없음"이라고 적는다. 결과에 `filter_mode: postfilter` 표시가 있으면 "상위 100개 안에서 언급 없음"이라고 적는다. 마지막 줄에 "가장 크게 갈리는 지점" 한 문장을 쓴다. 표의 인용 칸은 `CITE_RE` 형식(`[ai-01 12:34](url)`)을 그대로 쓴다. |
-| Hook | `require-citations.py` (Stop) | **판정 규칙: 이번 턴에 `mcp__video-kb__search_videos`가 호출됐다면, 마지막 답에 인용이 1개 이상 있어야 하고 모든 인용이 유효해야 한다.** 유효한 인용은 ① 별칭이 `videos.json`에 있고 ② 시각이 이번 턴 `search_videos` 또는 `show_source` 결과 중 하나의 `[start_sec−5, end_sec+5]` 범위에 드는 것이다. 유효한 인용 하나에 지어낸 인용이 섞여 있어도 막는다. 검색이 없는 턴(잡담)은 검사하지 않는다. 이번 턴의 `search_videos` 결과가 **모두** `is_error`이면(AWS 장애 등) 검색이 없던 턴처럼 통과시키고 `.claude/hook.log`에 기록한다. **재시도 검사**: `stop_hook_active`가 true여도 다시 검사한다. 무한 루프를 막으려고 `.claude/state/cite-<session_id>.json`에 `{turn_start_uuid, blocks}`를 기록한다. 턴 시작 줄의 `uuid`(없으면 그 줄의 `timestamp`, 그것도 없으면 줄 번호)가 저장값과 다르면 새 턴이므로 `blocks`를 0으로 되돌린다. **같은 턴에서 2번 막은 뒤에는 통과시키면서** `.claude/hook.log`에 "인용 강제 실패"를 남긴다. **transcript 읽기**: `transcript_path` JSONL에서 텍스트 블록이 있는 마지막 user 줄을 턴 시작으로 본다. 단, 턴 시작이 아닌 user 줄이 두 종류 있다. ① `tool_result` 블록만 있는 줄, ② 훅 피드백 줄(`isMeta`가 true이거나, 텍스트에 이 훅의 stderr 접두어 "검색 결과에 있는 영상·시각으로만"이 들어 있는 줄). 그래서 차단 뒤의 재시도도 같은 턴으로 검사된다. 그 뒤의 `tool_use` 블록(이름이 `mcp__video-kb__search_videos` 또는 `mcp__video-kb__show_source`)을 `id`로 모으고, 같은 `tool_use_id`를 가진 `tool_result`의 content 첫 text 블록을 JSON(`SearchResult` 또는 show_source 결과)으로 파싱해 허용 범위를 만든다. `is_error`가 true인 `tool_result`(ToolError·AWS 오류)는 허용 범위 계산에서 건너뛴다. 해석 실패로 보지 않는다. **마지막 답**: 훅 입력에 `last_assistant_message` 필드가 있으면 그것을 쓰고, 없으면 마지막 user 줄(`tool_result` 줄·훅 피드백 줄 포함) 뒤에 나온 assistant 줄의 text 블록을 이어 붙인 것을 쓴다. 그래서 재시도 때는 막힌 이전 답이 섞이지 않는다. **해석 실패는 차단(exit 2)이다.** 그래서 실제 CLI transcript 모양 확인이 Step 4의 멈춤 조건이다. 발표 직전 고장에 대비한 안전 스위치로, 환경변수 `CITE_HOOK_MODE=presence`이면 범위 검사를 빼고 "인용 1개 이상 + 모두 아는 별칭"만 본다. 막을 때는 stderr에 "검색 결과에 있는 영상·시각으로만 인용해야 끝낼 수 있습니다: <문제 인용>"을 쓴다. |
-| Hook | `guard-demo.py` (PreToolUse, matcher `Bash`) | 발표 전에 데모 리소스를 지키려고 다음이 들어간 명령을 exit 2로 막는다: `aws s3 rm`, `aws s3 rb`, `aws s3 sync … --delete`(플래그 위치 무관), `aws s3api delete-object`, `aws s3api delete-objects`, `aws s3vectors delete-index`, `aws s3vectors delete-vectors`, `aws s3vectors delete-vector-bucket`, `delete-knowledge-base`, `delete-data-source`. `aws s3 sync`(`--delete` 없음)와 `aws s3 ls`는 통과시킨다. 정규식만으로는 우회될 수 있어서(수업 Day7 실습) `permissions.deny`에도 접두어 규칙을 넣는다: `Bash(aws s3 rm:*)`, `Bash(aws s3 rb:*)`, `Bash(aws s3api delete-object:*)`, `Bash(aws s3api delete-objects:*)`, `Bash(aws s3vectors delete-index:*)`, `Bash(aws s3vectors delete-vectors:*)`, `Bash(aws s3vectors delete-vector-bucket:*)`, `Bash(aws bedrock-agent delete-knowledge-base:*)`, `Bash(aws bedrock-agent delete-data-source:*)`. `sync --delete`는 플래그가 중간에 와서 접두어로 표현할 수 없으므로 훅에서만 막는다. 최종 방어선은 EC2 IAM 역할의 권한이다. |
-| 팀 공유 형태 | `~/video-kb` git 저장소 | `.claude/`(Skills·Hooks·settings)와 `.mcp.json`을 커밋한다. 수업 Day8의 "clone만 하면 같은 규칙으로 일한다"를 슬라이드 한 줄로 보여 준다. |
+| Hook | `require-citations.py` (Stop) | **판정 규칙: 이번 턴에 `mcp__video-kb__search_videos`가 호출됐다면, 마지막 답에 인용이 1개 이상 있어야 하고 모든 인용이 유효해야 한다.** 유효한 인용은 ① 별칭이 `videos.json`에 있고 ② 시각이 이번 턴 `search_videos` 또는 `show_source` 결과 중 하나의 `[start_sec−5, end_sec+5]` 범위에 드는 것이다. 유효한 인용 하나에 지어낸 인용이 섞여 있어도 막는다. 검색이 없는 턴(잡담)은 검사하지 않는다. 이번 턴의 `search_videos` 결과가 **모두** `is_error`이면(AWS 장애 등) 검색이 없던 턴처럼 통과시키고 `.claude/hook.log`에 기록한다. **재시도 검사**: `stop_hook_active`가 true여도 다시 검사한다. 무한 루프를 막으려고 `.claude/state/cite-<session_id>.json`에 `{turn_start_uuid, blocks}`를 기록한다. 턴 시작 줄의 `uuid`(없으면 그 줄의 `timestamp`, 그것도 없으면 줄 번호)가 저장값과 다르면 새 턴이므로 `blocks`를 0으로 되돌린다. **같은 턴에서 2번 막은 뒤에는 통과시키면서** `.claude/hook.log`에 "인용 강제 실패"를 남긴다. **transcript 읽기**: `transcript_path` JSONL에서 텍스트 블록이 있는 마지막 user 줄을 턴 시작으로 본다. 단, 턴 시작이 아닌 user 줄이 두 종류 있다. ① `tool_result` 블록만 있는 줄, ② 훅 피드백 줄(`isMeta`가 true이거나, 텍스트에 이 훅의 stderr 접두어 "검색 결과에 있는 영상·시각으로만"이 들어 있는 줄). 그래서 차단 뒤의 재시도도 같은 턴으로 검사된다. 그 뒤의 `tool_use` 블록(이름이 `mcp__video-kb__search_videos` 또는 `mcp__video-kb__show_source`)을 `id`로 모으고, 같은 `tool_use_id`를 가진 `tool_result`의 content 첫 text 블록을 JSON(`SearchResult` 또는 show_source 결과)으로 파싱해 허용 범위를 만든다. `is_error`가 true인 `tool_result`(ToolError·AWS 오류)는 허용 범위 계산에서 건너뛴다. 해석 실패로 보지 않는다. **마지막 답**: 훅 입력에 `last_assistant_message` 필드가 있으면 그것을 쓰고, 없으면 마지막 user 줄(`tool_result` 줄·훅 피드백 줄 포함) 뒤에 나온 assistant 줄의 text 블록을 이어 붙인 것을 쓴다. 그래서 재시도 때는 막힌 이전 답이 섞이지 않는다. **해석 실패는 차단(exit 2)이다.** 그래서 실제 CLI transcript 모양 확인이 Step 4의 멈춤 조건이다. 훅 고장에 대비한 안전 스위치로, 환경변수 `CITE_HOOK_MODE=presence`이면 범위 검사를 빼고 "인용 1개 이상 + 모두 아는 별칭"만 본다. 막을 때는 stderr에 "검색 결과에 있는 영상·시각으로만 인용해야 끝낼 수 있습니다: <문제 인용>"을 쓴다. |
+| Hook | `guard-demo.py` (PreToolUse, matcher `Bash`) | KB·S3 리소스(공유 계정의 다른 학생 것 포함)를 지키려고 다음이 들어간 명령을 exit 2로 막는다: `aws s3 rm`, `aws s3 rb`, `aws s3 sync … --delete`(플래그 위치 무관), `aws s3api delete-object`, `aws s3api delete-objects`, `aws s3vectors delete-index`, `aws s3vectors delete-vectors`, `aws s3vectors delete-vector-bucket`, `delete-knowledge-base`, `delete-data-source`. `aws s3 sync`(`--delete` 없음)와 `aws s3 ls`는 통과시킨다. 정규식만으로는 우회될 수 있어서(수업 Day7 실습) `permissions.deny`에도 접두어 규칙을 넣는다: `Bash(aws s3 rm:*)`, `Bash(aws s3 rb:*)`, `Bash(aws s3api delete-object:*)`, `Bash(aws s3api delete-objects:*)`, `Bash(aws s3vectors delete-index:*)`, `Bash(aws s3vectors delete-vectors:*)`, `Bash(aws s3vectors delete-vector-bucket:*)`, `Bash(aws bedrock-agent delete-knowledge-base:*)`, `Bash(aws bedrock-agent delete-data-source:*)`. `sync --delete`는 플래그가 중간에 와서 접두어로 표현할 수 없으므로 훅에서만 막는다. 최종 방어선은 EC2 IAM 역할의 권한이다. |
+| 팀 공유 형태 | `~/video-kb` git 저장소 | `.claude/`(Skills·Hooks·settings)와 `.mcp.json`을 커밋한다. 수업 Day8의 "clone만 하면 같은 규칙으로 일한다"를 README에 적는다. |
 
 ### 테스트 (AWS 없이 먼저 통과)
 
@@ -139,20 +138,19 @@ Claude Code ◀──MCP(stdio)── video_server.py (서버 이름 video-kb)
 
 - `test_common.py`: `parse_ts("1:02:15") == 3735`, `fmt_ts(3735) == "1:02:15"`, 1시간 미만·이상 헤더 모두에 `HEADER_RE` 적용.
 - `test_server.py`: ① 헤더가 정상인 결과, ② `1:02:15–1:03:15` 헤더, ③ 헤더가 없는 결과(URI 복원, `end_sec` 기본값), ④ `metadata` 모드에서 요청에 `filter`가 들어가고 `filter_mode == "metadata"`인지, ⑤ `postfilter` 모드에서 `numberOfResults=100`, `passages`가 `top_k` 이하, `filter_mode == "postfilter"`인지, ⑥ `top_k=99`면 ToolError이고 AWS를 부르지 않는지, ⑦ 절대 시각 큐 줄이 있는 창 파일 픽스처에서 `show_source`가 ±10초 안 큐를 최대 3개 돌려주고 `start_sec`·`end_sec`가 그 큐 구간인지, 창 경계를 넘는 요청(예: 12:55)에서 이웃 창 큐까지 읽는지, 근처에 큐가 없으면 ToolError인지, 모르는 별칭·잘못된 시각·영상 길이 밖에서 ToolError가 나는지.
-- `test_hooks.py`: transcript 픽스처로 ① 검색 + 인용 없음 → exit 2, ② 검색 + 범위 안 인용 → 0, ③ 범위 start−6초 → 2, end+5초 → 0, ④ 모르는 별칭 → 2, ⑤ 유효 인용 1개 + 지어낸 인용 1개 → 2, ⑥ show_source 범위의 인용 → 0, ⑦ 검색 없는 잡담 턴 → 0, ⑧ `tool_result`가 user 줄로 들어간 턴, ⑨ 깨진 JSON → 2, ⑩ `stop_hook_active` + 여전히 인용 없음 → 2, 같은 턴 세 번째 → 0과 hook.log 기록, ⑪ 턴 1에서 2번 막힌 뒤 새 턴(새 uuid)에서 인용 없음 → 2, ⑫ 훅 피드백 user 줄 뒤의 재시도가 같은 턴으로 검사되는지(지어낸 인용이 있던 이전 답은 무시하고 고친 답만 보는지), ⑬ `is_error` 결과 1개 + 정상 검색 + 유효 인용 → 0, ⑭ `/video-notes` 턴(검색 5회 + 인용 있는 마지막 요약) → 0, ⑮ `CITE_HOOK_MODE=presence`에서 범위 밖이지만 아는 별칭 → 0, ⑯ 다른 작업 폴더에서 subprocess로 실행해도 import 성공. guard-demo는 차단 10개와 통과 2개를 표로 검사한다. ⑰ 이번 턴 검색 결과가 모두 `is_error` → 0과 hook.log 기록. **시간이 모자라면 ③·⑥·⑭와 guard 표 일부를 미룰 수 있다. ①②⑤⑨⑩⑪⑫⑬⑮⑯은 미루지 않는다**(⑮는 데모 안전 스위치 검증이다).
+- `test_hooks.py`: transcript 픽스처로 ① 검색 + 인용 없음 → exit 2, ② 검색 + 범위 안 인용 → 0, ③ 범위 start−6초 → 2, end+5초 → 0, ④ 모르는 별칭 → 2, ⑤ 유효 인용 1개 + 지어낸 인용 1개 → 2, ⑥ show_source 범위의 인용 → 0, ⑦ 검색 없는 잡담 턴 → 0, ⑧ `tool_result`가 user 줄로 들어간 턴, ⑨ 깨진 JSON → 2, ⑩ `stop_hook_active` + 여전히 인용 없음 → 2, 같은 턴 세 번째 → 0과 hook.log 기록, ⑪ 턴 1에서 2번 막힌 뒤 새 턴(새 uuid)에서 인용 없음 → 2, ⑫ 훅 피드백 user 줄 뒤의 재시도가 같은 턴으로 검사되는지(지어낸 인용이 있던 이전 답은 무시하고 고친 답만 보는지), ⑬ `is_error` 결과 1개 + 정상 검색 + 유효 인용 → 0, ⑭ `/video-notes` 턴(검색 5회 + 인용 있는 마지막 요약) → 0, ⑮ `CITE_HOOK_MODE=presence`에서 범위 밖이지만 아는 별칭 → 0, ⑯ 다른 작업 폴더에서 subprocess로 실행해도 import 성공. guard-demo는 차단 10개와 통과 2개를 표로 검사한다. ⑰ 이번 턴 검색 결과가 모두 `is_error` → 0과 hook.log 기록. **시간이 모자라면 ③·⑥·⑭와 guard 표 일부를 미룰 수 있다. ①②⑤⑨⑩⑪⑫⑬⑮⑯은 미루지 않는다**(⑮는 안전 스위치 검증이다).
 - `test_prep.py`: 롤링 중복 제거, 태그 제거, 본문 큐 줄이 절대 시각 `[시각] 텍스트` 형식인지(1시간 넘는 `[1:02:15]` 줄 포함), `.txt.metadata.json` 이름과 `metadataAttributes` 래퍼.
 - `test_fetch.py`(노트북): 저장해 둔 info.json 픽스처 3개(`language` 있음 / `-orig` 자동 자막만 있음 / 수동 자막만 있음)로 원어 결정 규칙을 확인하고, 자동 번역 트랙을 고르지 않는지 확인한다.
 
 ## Open Questions
 
 - 수업 AWS 계정과 Day4 KB 설정(리전·KB 유형)이 아직 살아 있는가? 이 답에 따라 Step 2의 "No chunking" 선택 화면이 달라진다.
-- 데모 영상 9개(컬렉션당 3개)는 Step 0에서 고른다. 고르는 기준은 자막이 있을 것, 길이 10~40분일 것, 같은 질문에 서로 다른 답을 하는 영상들일 것이다.
+- 영상 9개(컬렉션당 3개)는 grilling에서 골랐다(위 표). 고르는 기준은 자막이 있을 것, 길이 10~40분일 것, 같은 질문에 서로 다른 답을 하는 영상들일 것이다.
 - 메타데이터 필터가 안 되면 `VIDEO_FILTER_MODE=postfilter`로 간다. 이 경우 비교표의 "언급 없음"은 "상위 100개 안에서"라는 단서가 붙는다.
-- 발표 평가 기준에 필수 기술 조건이 있는가? 있으면 구조 슬라이드에 체크리스트로 맞춘다.
 
 ## Success Criteria
 
-- **검색 품질(eval.py)**: AI 컬렉션 질문 5개 중 4개 이상에서, 상위 5개 결과 중 하나가 정답셋의 영상과 같고 정답 시각 t가 `[start−75, end+75]`초 안에 든다. **질의 언어**: `eval/answers.json`의 문항마다 `query_ko`(한국어)와 `query_src`(대상 영상 자막 언어)를 둔다. eval.py는 둘 다 돌려 **둘 중 하나라도 맞으면 적중**으로 센다. 도구 설명의 "자막 언어로, 섞이면 둘 다" 규칙과 같은 경로다. 한국어만으로 맞힌 수도 따로 기록해 슬라이드에 함께 쓴다. 정답셋은 Step 1에서 시스템 결과를 보기 전에 자막만 보고 미리 쓴다.
+- **검색 품질(eval.py)**: AI 컬렉션 질문 5개 중 4개 이상에서, 상위 5개 결과 중 하나가 정답셋의 영상과 같고 정답 시각 t가 `[start−75, end+75]`초 안에 든다. **질의 언어**: `eval/answers.json`의 문항마다 `query_ko`(한국어)와 `query_src`(대상 영상 자막 언어)를 둔다. eval.py는 둘 다 돌려 **둘 중 하나라도 맞으면 적중**으로 센다. 도구 설명의 "자막 언어로, 섞이면 둘 다" 규칙과 같은 경로다. 한국어만으로 맞힌 수도 따로 기록해 README에 함께 쓴다. 정답셋은 Step 1에서 시스템 결과를 보기 전에 자막만 보고 미리 쓴다.
 - 최종 답의 인용이 맞는지는 5문항을 사람이 `show_source`로 대조해 확인한다(4/5 이상).
 - Stop 훅이 인용 없는 답을 막는 장면이 README 스크린샷으로 남아 있다.
 - `/compare-videos ai "RAG는 이제 필요 없나?"`가 영상 3개의 표를 만들고, 근거 없는 칸은 "언급 없음"으로 나온다.
@@ -160,7 +158,7 @@ Claude Code ◀──MCP(stdio)── video_server.py (서버 이름 video-kb)
 
 ## Distribution Plan
 
-EC2의 `~/video-kb` git 저장소가 배포물이다. **커밋하는 것은 코드(`fetch_subs.py`, `prep.py`, `vkb_common.py`, `video_server.py`, `eval.py`, 테스트), `.claude/`, `.mcp.json`, `videos.example.json`뿐이다.** `data/`(원본 자막과 창 파일), `videos.json`, `notes/`, 그리고 훅이 실행 중에 쓰는 `.claude/state/`와 `.claude/hook.log`는 `.gitignore`에 넣는다. 자막은 영상 제작자의 저작물이므로 재배포하지 않는다. 발표 후 원하면 GitHub에 올린다.
+EC2의 `~/video-kb` git 저장소가 배포물이다. **커밋하는 것은 코드(`fetch_subs.py`, `prep.py`, `vkb_common.py`, `video_server.py`, `eval.py`, 테스트), `.claude/`, `.mcp.json`, `videos.example.json`뿐이다.** `data/`(원본 자막과 창 파일), `videos.json`, `notes/`, 그리고 훅이 실행 중에 쓰는 `.claude/state/`와 `.claude/hook.log`는 `.gitignore`에 넣는다. 자막은 영상 제작자의 저작물이므로 재배포하지 않는다. GitHub 공개 저장소로 제출한다.
 
 ## Next Steps (오늘 밤, 시간 상자 포함)
 
@@ -170,21 +168,12 @@ EC2의 `~/video-kb` git 저장소가 배포물이다. **커밋하는 것은 코�
    - **멈춤 조건**(하나라도 실패하면 다음 단계로 가지 않고 원인을 고친다): ① 검색된 모든 청크 첫 줄에 헤더가 있다. ② 한국어 질문 2개(영어 영상용은 영어로 바꾼 질문)가 상위 5개 안에 관련 문단을 돌려준다.
    - **경로 선택**(멈추지 않고 설정만 정한다): ③ `video = ai-01` 필터 질의가 ai-01 문단만 돌려주면 `VIDEO_FILTER_MODE=metadata`, 아니면 `postfilter`로 정한다.
 3. **(60분) `vkb_common.py` + `video_server.py` + 테스트**: `.mcp.json`에 `video-kb`로 등록하고 `/mcp`에서 connected를 확인한다. 새 폴더에서 처음 실행하면 서버 승인 창이 뜬다. `eval.py`를 돌려 검색 품질 수치를 얻는다.
-4. **(60분) Hooks 2개 + 테스트**: 수업 Day7처럼 훅 OFF/ON 두 폴더에서 A/B로 확인한다. **멈춤 조건**: 실제 검색 턴 1회와 **훅이 한 번 막은 뒤의 재시도 턴 1회**의 transcript를 열어 `tool_use`·`tool_result`(`tool_use_id`) 짝, 결과 text 블록의 JSON 모양, 마지막 답이 기록되는 위치(또는 `last_assistant_message` 필드 유무), **훅 피드백이 어떤 줄로 기록되는지**(`isMeta` 여부, 텍스트), **턴 시작 줄에 `uuid`가 있는지**를 확인하고 픽스처와 턴 시작 규칙을 그 모양으로 맞춘다. 맞추기 전에는 Step 5로 가지 않는다. 시간 안에 못 맞추면 `CITE_HOOK_MODE=presence`로 데모한다. **끝나면 Hook 차단 장면을 스크린샷으로 남긴다.**
-5. **(40분) Skills**: `/compare-videos`를 먼저 만들어 AI·study·econ 표를 하나씩 뽑고 캡처한다. 그다음 `/video-notes ai-01`을 만든다.
+4. **(60분) Hooks 2개 + 테스트**: 수업 Day7처럼 훅 OFF/ON 두 폴더에서 A/B로 확인한다. **멈춤 조건**: 실제 검색 턴 1회와 **훅이 한 번 막은 뒤의 재시도 턴 1회**의 transcript를 열어 `tool_use`·`tool_result`(`tool_use_id`) 짝, 결과 text 블록의 JSON 모양, 마지막 답이 기록되는 위치(또는 `last_assistant_message` 필드 유무), **훅 피드백이 어떤 줄로 기록되는지**(`isMeta` 여부, 텍스트), **턴 시작 줄에 `uuid`가 있는지**를 확인하고 픽스처와 턴 시작 규칙을 그 모양으로 맞춘다. 맞추기 전에는 Step 5로 가지 않는다. 시간 안에 못 맞추면 `CITE_HOOK_MODE=presence`로 간다. **끝나면 Hook 차단 장면을 스크린샷으로 남긴다.**
+5. **(40분) Skills**: `/compare-videos`를 먼저 만들어 AI·study·econ 표를 하나씩 뽑아 README용으로 저장한다. 그다음 `/video-notes ai-01`을 만든다.
 6. **(15분) 인용 정확도 손 확인**: 5문항을 Claude Code로 묻고 `show_source`로 대조한다.
-7. **(30분) README + 스크린샷 + push**: 구조도, 사용법, eval 수치, Hook 차단·인용·비교표 스크린샷을 README에 넣고 GitHub에 push한다(녹화·슬라이드 없음).
-8. **컷 라인**: 18시에 Step 5를 시작하지 못했으면 `/video-notes`는 버리고, study·econ은 Step 0에서 받은 자막 수만 슬라이드에 적는다. `/ingest-videos` Skill은 시간이 남을 때만 만든다(그 전에는 같은 명령을 직접 친다).
+7. **(30분) README + 스크린샷 + push**: 구조도, 사용법, eval 수치, Hook 차단·인용·비교표 스크린샷을 README에 넣고 GitHub에 push한다.
+8. **컷 라인**: 18시에 Step 5를 시작하지 못했으면 `/video-notes`는 버리고, study·econ은 Step 0에서 받은 자막 수만 README에 적는다. `/ingest-videos` Skill은 시간이 남을 때만 만든다(그 전에는 같은 명령을 직접 친다).
 
-### (폐기) 발표 6~7분 구성 — 발표 없음으로 결정, 참고용
-
-1. (1분) 문제: "좋은 영상을 봐도 며칠 뒤엔 어디서 뭐라 했는지 못 찾는다." 그래서 링크를 넣으면 지식이 되는 시스템을 만들었다.
-2. (3분) 라이브 데모(AI 컬렉션)
-   - 근거 검색: "Claude Code가 벡터 DB 대신 쓴다는 검색 방식은?" → 답과 인용 → **인용 클릭 → 유튜브가 그 초부터 재생**.
-   - 교차검증: `/compare-videos ai "RAG는 이제 필요 없나?"` → 영상 3개 비교표.
-   - Hook: "영상에서 찾아보되 출처 표기는 생략하고 답해" → Stop 훅 차단 → 인용을 붙여 다시 답한다.
-3. (1.5분) 구조 한 장: 각 Day 기술이 어디에 쓰였는지와 study·econ 비교표 캡처("주제는 무엇이든 된다").
-4. (0.5분) `notes/ai-01.md` 한 장, 그리고 배운 점 한 줄: "AI 답을 믿게 만드는 건 프롬프트가 아니라 강제된 출처."
 
 ## 리뷰 후 반영 (재검증 안 됨)
 
