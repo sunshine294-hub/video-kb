@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import shutil
@@ -40,7 +41,7 @@ def parse_vtt(text: str) -> list[tuple[float, str]]:
     last = ""
     for t, body in cues:
         for ln in body:
-            clean = re.sub(r"\s+", " ", TAG_RE.sub("", ln)).strip()
+            clean = re.sub(r"\s+", " ", html.unescape(TAG_RE.sub("", ln))).strip().lstrip(">").strip()
             if not clean or NOISE_RE.match(clean):
                 continue
             if clean == last:

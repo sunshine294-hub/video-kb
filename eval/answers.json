@@ -1,0 +1,17 @@
+[
+  {"id": 1, "video": "ai-01", "t": "18:30",
+   "query_ko": "Claude Code 개발자는 초기에 쓰던 RAG 대신 어떤 방식이 낫다고 했나?",
+   "query_src": "Claude Code 초기에 코드베이스를 색인한 RAG를 썼지만 에이전트가 직접 찾는 방식이 나았다"},
+  {"id": 2, "video": "ai-01", "t": "17:21",
+   "query_ko": "Anthropic은 맥락을 붙이고 BM25를 더해서 검색 실패율을 얼마나 줄였나?",
+   "query_src": "Anthropic 상위 20개 정답을 놓친 비율 5.7% BM25 리랭킹"},
+  {"id": 3, "video": "ai-02", "t": "1:01",
+   "query_ko": "RAG와 LLM 위키의 차이를 무엇에 비유했나?",
+   "query_src": "RAG는 질문마다 도서관에 가서 책을 찾는 것이고 LLM 위키는 미리 만든 요약 노트"},
+  {"id": 4, "video": "ai-03", "t": "7:01",
+   "query_ko": "키워드 검색 대신 의미 검색이 꼭 필요한 상황의 예는?",
+   "query_src": "when the user and the support ticket describe the same problem in completely different words semantic search"},
+  {"id": 5, "video": "ai-02", "t": "15:15",
+   "query_ko": "개인이라면 RAG 대신 LLM 위키를 써도 되는 조건은?",
+   "query_src": "레그 대신 LLM 위키를 쓰면 될까요 개인이라면 조건이 맞으면 됩니다"}
+]
